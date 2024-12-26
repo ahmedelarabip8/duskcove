@@ -1,0 +1,20 @@
+ABC = "abcdefghijklmnopqrstuvwxyz"
+
+FRECUENCIA_ES = {"e": 13.7, "a": 12.5, "o": 8.7, "s": 8.0, "r": 6.9,
+                 "n": 6.7, "i": 6.2, "d": 5.9, "l": 5.0, "c": 4.7,
+                 "t": 4.6, "u": 3.9, "m": 3.2, "p": 2.5, "b": 1.4,
+                 "g": 1.0, "v": 1.0, "y": 0.9, "q": 0.9, "h": 0.7,
+                 "f": 0.7, "z": 0.5, "j": 0.4, "x": 0.2, "w": 0.02,
+                 "k": 0.01}
+
+
+def cesar(texto, salto):
+    """Corre cada letra el salto pedido y deja el resto tal cual."""
+    salida = []
+    for c in texto:
+        if c.lower() in ABC:
+            movida = ABC[(ABC.index(c.lower()) + salto) % 26]
+            salida.append(movida.upper() if c.isupper() else movida)
+        else:
+            salida.append(c)
+    return "".join(salida)
