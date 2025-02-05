@@ -10,6 +10,8 @@ FRECUENCIA_ES = {"e": 13.7, "a": 12.5, "o": 8.7, "s": 8.0, "r": 6.9,
 
 def cesar(texto, salto):
     """Corre cada letra el salto pedido y deja el resto tal cual."""
+    if not isinstance(salto, int):
+        raise TypeError("salto debe ser int")
     salida = []
     for c in texto:
         if c.lower() in ABC:
