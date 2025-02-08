@@ -1,0 +1,11 @@
+[project]
+name = "duskcove"
+version = "0.1.0"
+description = "Cifrados clasicos: cesar, vigenere, atbash y analisis de frecuencia"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["cifrado", "cesar", "vigenere", "atbash", "frecuencia"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
