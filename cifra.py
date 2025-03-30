@@ -20,3 +20,17 @@ def cesar(texto, salto):
         else:
             salida.append(c)
     return "".join(salida)
+
+
+def vigenere(texto, clave, descifrar=False):
+    """Cifra con la clave repetida letra a letra, saltandose lo demas."""
+    letras = [c for c in clave.lower() if c in ABC]
+    salida, i = [], 0
+    for c in texto:
+        if c.lower() in ABC:
+            salto = ABC.index(letras[i % len(letras)])
+            salida.append(cesar(c, -salto if descifrar else salto))
+            i += 1
+        else:
+            salida.append(c)
+    return "".join(salida)
