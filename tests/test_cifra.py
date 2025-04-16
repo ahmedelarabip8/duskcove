@@ -1,6 +1,6 @@
 import pytest
 
-from cifra import cesar
+from cifra import cesar, vigenere
 
 
 def test_cesar():
@@ -15,3 +15,12 @@ def test_cesar_deshace_con_el_salto_negativo():
 def test_cesar_con_un_salto_que_no_es_entero():
     with pytest.raises(TypeError):
         cesar("hola", 1.5)
+
+
+def test_vigenere():
+    assert vigenere("hola", "clave") == "jzlv"
+
+
+def test_vigenere_deshace_lo_cifrado():
+    cifrado = vigenere("hola mundo", "clave")
+    assert vigenere(cifrado, "clave", True) == "hola mundo"
