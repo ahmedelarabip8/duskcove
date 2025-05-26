@@ -24,6 +24,8 @@ def cesar(texto, salto):
 
 def vigenere(texto, clave, descifrar=False):
     """Cifra con la clave repetida letra a letra, saltandose lo demas."""
+    if not [c for c in clave.lower() if c in ABC]:
+        raise ValueError("la clave necesita al menos una letra")
     letras = [c for c in clave.lower() if c in ABC]
     salida, i = [], 0
     for c in texto:
