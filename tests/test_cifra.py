@@ -24,3 +24,8 @@ def test_vigenere():
 def test_vigenere_deshace_lo_cifrado():
     cifrado = vigenere("hola mundo", "clave")
     assert vigenere(cifrado, "clave", True) == "hola mundo"
+
+
+def test_vigenere_clave_sin_letras():
+    with pytest.raises(ValueError):
+        vigenere("hola", "1234")
