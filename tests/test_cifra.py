@@ -1,6 +1,6 @@
 import pytest
 
-from cifra import cesar, vigenere
+from cifra import atbash, cesar, vigenere
 
 
 def test_cesar():
@@ -29,3 +29,12 @@ def test_vigenere_deshace_lo_cifrado():
 def test_vigenere_clave_sin_letras():
     with pytest.raises(ValueError):
         vigenere("hola", "1234")
+
+
+def test_atbash():
+    assert atbash("hola") == "sloz"
+    assert atbash("Hola!") == "Sloz!"
+
+
+def test_atbash_es_su_propio_inverso():
+    assert atbash(atbash("hola mundo")) == "hola mundo"
