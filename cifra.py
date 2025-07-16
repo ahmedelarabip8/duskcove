@@ -36,3 +36,15 @@ def vigenere(texto, clave, descifrar=False):
         else:
             salida.append(c)
     return "".join(salida)
+
+
+def atbash(texto):
+    """Cambia cada letra por la que ocupa el sitio simetrico."""
+    salida = []
+    for c in texto:
+        if c.lower() in ABC:
+            vuelta = ABC[25 - ABC.index(c.lower())]
+            salida.append(vuelta.upper() if c.isupper() else vuelta)
+        else:
+            salida.append(c)
+    return "".join(salida)
