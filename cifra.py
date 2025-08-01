@@ -1,3 +1,6 @@
+"""Cifrados clasicos y el analisis de frecuencia que los rompe."""
+
+
 ABC = "abcdefghijklmnopqrstuvwxyz"
 
 FRECUENCIA_ES = {"e": 13.7, "a": 12.5, "o": 8.7, "s": 8.0, "r": 6.9,
