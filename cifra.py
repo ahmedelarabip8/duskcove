@@ -1,5 +1,7 @@
 """Cifrados clasicos y el analisis de frecuencia que los rompe."""
 
+from __future__ import annotations
+
 __all__ = ["atbash", "cesar", "vigenere"]
 
 
@@ -13,7 +15,7 @@ FRECUENCIA_ES = {"e": 13.7, "a": 12.5, "o": 8.7, "s": 8.0, "r": 6.9,
                  "k": 0.01}
 
 
-def cesar(texto, salto):
+def cesar(texto: str, salto: int) -> str:
     """Corre cada letra el salto pedido y deja el resto tal cual."""
     if not isinstance(salto, int):
         raise TypeError("salto debe ser int")
@@ -27,7 +29,7 @@ def cesar(texto, salto):
     return "".join(salida)
 
 
-def vigenere(texto, clave, descifrar=False):
+def vigenere(texto: str, clave: str, descifrar: bool = False) -> str:
     """Cifra con la clave repetida letra a letra, saltandose lo demas."""
     if not [c for c in clave.lower() if c in ABC]:
         raise ValueError("la clave necesita al menos una letra")
@@ -43,7 +45,7 @@ def vigenere(texto, clave, descifrar=False):
     return "".join(salida)
 
 
-def atbash(texto):
+def atbash(texto: str) -> str:
     """Cambia cada letra por la que ocupa el sitio simetrico."""
     salida = []
     for c in texto:
