@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["atbash", "cesar", "vigenere"]
+__all__ = ["atbash", "cesar", "frecuencias", "vigenere"]
 
 
 ABC = "abcdefghijklmnopqrstuvwxyz"
@@ -55,3 +55,15 @@ def atbash(texto: str) -> str:
         else:
             salida.append(c)
     return "".join(salida)
+
+
+def frecuencias(texto):
+    """Reparto en porcentaje de las letras del texto, sin acentos."""
+    letras = [c for c in texto.lower() if c in ABC]
+    if not letras:
+        return {}
+    cuenta = {}
+    for c in letras:
+        cuenta[c] = cuenta.get(c, 0) + 1
+    return {c: round(n * 100.0 / len(letras), 2)
+            for c, n in sorted(cuenta.items())}
