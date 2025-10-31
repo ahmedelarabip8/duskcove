@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["atbash", "cesar", "frecuencias", "vigenere"]
+__all__ = ["adivina_salto", "atbash", "cesar", "frecuencias", "vigenere"]
 
 
 ABC = "abcdefghijklmnopqrstuvwxyz"
@@ -67,3 +67,17 @@ def frecuencias(texto):
         cuenta[c] = cuenta.get(c, 0) + 1
     return {c: round(n * 100.0 / len(letras), 2)
             for c, n in sorted(cuenta.items())}
+
+
+def adivina_salto(texto):
+    """Prueba los 26 saltos y se queda con el mas parecido al castellano."""
+    reparto = frecuencias(texto)
+    mejor, mejor_error = 0, None
+    for salto in range(26):
+        error = 0.0
+        for c, pct in reparto.items():
+            vuelta = ABC[(ABC.index(c) - salto) % 26]
+            error += (pct - FRECUENCIA_ES[vuelta]) ** 2
+        if mejor_error is None or error < mejor_error:
+            mejor, mejor_error = salto, error
+    return mejor
