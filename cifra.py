@@ -71,6 +71,8 @@ def frecuencias(texto):
 
 def adivina_salto(texto):
     """Prueba los 26 saltos y se queda con el mas parecido al castellano."""
+    if len([c for c in texto.lower() if c in ABC]) < 20:
+        raise ValueError("hacen falta 20 letras para adivinar el salto")
     reparto = frecuencias(texto)
     mejor, mejor_error = 0, None
     for salto in range(26):
