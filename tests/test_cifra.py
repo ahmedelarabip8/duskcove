@@ -1,6 +1,6 @@
 import pytest
 
-from cifra import atbash, cesar, frecuencias, vigenere
+from cifra import adivina_salto, atbash, cesar, frecuencias, vigenere
 
 
 def test_cesar():
@@ -46,3 +46,16 @@ def test_frecuencias():
 
 def test_frecuencias_sin_letras():
     assert frecuencias("123 !?") == {}
+
+
+def test_adivina_salto():
+    claro = ("en un lugar de la mancha de cuyo nombre no quiero "
+             "acordarme no ha mucho tiempo que vivia un hidalgo")
+    for salto in (0, 1, 3, 7, 13, 25):
+        assert adivina_salto(cesar(claro, salto)) == salto
+
+
+def test_adivina_salto_no_sirve_para_vigenere():
+    claro = ("en un lugar de la mancha de cuyo nombre no quiero "
+             "acordarme no ha mucho tiempo que vivia un hidalgo")
+    assert adivina_salto(vigenere(claro, "clave")) != 0
