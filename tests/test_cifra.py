@@ -1,6 +1,6 @@
 import pytest
 
-from cifra import atbash, cesar, vigenere
+from cifra import atbash, cesar, frecuencias, vigenere
 
 
 def test_cesar():
@@ -38,3 +38,11 @@ def test_atbash():
 
 def test_atbash_es_su_propio_inverso():
     assert atbash(atbash("hola mundo")) == "hola mundo"
+
+
+def test_frecuencias():
+    assert frecuencias("aab") == {"a": 66.67, "b": 33.33}
+
+
+def test_frecuencias_sin_letras():
+    assert frecuencias("123 !?") == {}
