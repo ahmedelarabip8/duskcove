@@ -59,3 +59,8 @@ def test_adivina_salto_no_sirve_para_vigenere():
     claro = ("en un lugar de la mancha de cuyo nombre no quiero "
              "acordarme no ha mucho tiempo que vivia un hidalgo")
     assert adivina_salto(vigenere(claro, "clave")) != 0
+
+
+def test_adivina_salto_con_un_texto_corto():
+    with pytest.raises(ValueError):
+        adivina_salto("hola mundo")
