@@ -18,3 +18,13 @@ cifra.py  modulo principal
 tests/    tests con pytest
 docs/     notas de diseno
 ```
+
+## API
+
+| funcion | que devuelve |
+| --- | --- |
+| `cesar(texto, salto)` | el texto con cada letra corrida ese numero de sitios |
+| `vigenere(texto, clave, descifrar)` | el texto cifrado, o descifrado si se pide, con esa clave |
+| `atbash(texto)` | el texto con cada letra cambiada por su simetrica |
+| `frecuencias(texto)` | el porcentaje que ocupa cada letra del texto |
+| `adivina_salto(texto)` | el salto de cesar mas probable del texto en castellano |
