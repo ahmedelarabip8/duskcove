@@ -1,5 +1,7 @@
 # duskcove
 
+![tests](https://github.com/ahmedelarabip8/duskcove/actions/workflows/tests.yml/badge.svg)
+
 Cifrados clasicos: cesar, vigenere, atbash y analisis de frecuencia.
 
 ## Uso
